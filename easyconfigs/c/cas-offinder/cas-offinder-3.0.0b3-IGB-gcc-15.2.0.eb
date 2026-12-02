@@ -1,0 +1,40 @@
+easyblock = 'CMakeMakeCp'
+
+name = 'cas-offinder'
+version = '3.0.0b3'
+
+homepage = 'https://github.com/snugel/cas-offinder'
+description = """Cas-OFFinder is OpenCL based, ultrafast and versatile program that searches for potential off-target sites of CRISPR/Cas-derived RNA-guided endonucleases (RGEN)."""
+
+toolchain = {'name': 'IGB-gcc', 'version': '15.2.0'}
+toolchainopts = {'pic': True}
+
+sources = ['%(version)s.tar.gz']
+source_urls = ['https://github.com/snugel/cas-offinder/archive/refs/tags/']
+
+builddependencies = [
+	('CMake', '3.31.8')
+]
+
+dependencies = [
+	('CUDA','13.1.0','',SYSTEM),
+]
+
+separate_build_dir = True
+
+cuda_compute_capabilities = ['7.5', '8.0', '8.6', '9.0', '10.0', '12.0']
+
+files_to_copy = ['cas-offinder']
+sanity_check_paths = {
+        'files': ['cas-offinder'],
+        'dirs': [],
+}
+
+modextrapaths = {
+	'PATH': ''
+}
+
+
+moduleclass = 'bio'
+
+

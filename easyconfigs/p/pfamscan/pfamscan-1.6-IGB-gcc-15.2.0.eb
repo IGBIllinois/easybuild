@@ -1,0 +1,39 @@
+easyblock = 'Tarball'
+
+name = 'pfamscan'
+version = '1.6'
+
+homepage = 'https://www.ebi.ac.uk/seqdb/confluence/display/THD/PfamScan'
+description = "PfamScan is used to search a FASTA sequence against a library of Pfam HMM."
+
+toolchain = {'name': 'IGB-gcc', 'version': '15.2.0'}
+
+source_urls = ['https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/']
+sources = [{'download_filename': 'PfamScan.tar.gz', 'filename': SOURCE_TAR_GZ}]
+checksums = ['365c96bc150d5057349c3016d62667c58cb33afcfb6329457ae16ab5aae4f401']
+
+
+dependencies = [
+    ('Perl', '5.42.0'),
+    ('BioPerl', '1.7.8'),
+    ('HMMER', '3.4'),
+]
+
+fix_perl_shebang_for = ['*.pl']
+
+sanity_check_paths = {
+    'files': ['pfam_scan.pl'],
+    'dirs': ['Bio/Pfam'],
+}
+
+modextrapaths = {
+    'PATH': '',
+    'PERL5LIB': '',
+}
+
+sanity_check_commands = [
+    ('perl', '-e "use Bio::Pfam::Scan::PfamScan"'),
+    ('pfam_scan.pl', '--help'),
+]
+
+moduleclass = 'bio'

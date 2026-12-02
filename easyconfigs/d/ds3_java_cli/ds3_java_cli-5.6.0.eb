@@ -13,7 +13,7 @@ source_urls = ['https://github.com/SpectraLogic/ds3_java_cli/releases/download/v
 
 
 dependencies = [
-	('Java','25.0.1')
+	('Java','21.0.8')
 ]
 
 keepsymlinks = True

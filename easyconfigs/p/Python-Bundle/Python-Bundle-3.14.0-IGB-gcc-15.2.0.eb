@@ -330,6 +330,7 @@ exts_list = [
 	('hatch-nodejs-version','0.4.0', {
 		'source_tmpl': 'hatch_nodejs_version-%(version)s-py3-none-any.whl'
 	}),
+	('hatch-docstring-description','1.1.1')
 ]
 
 moduleclass = 'lang'
